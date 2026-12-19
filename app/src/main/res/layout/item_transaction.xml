@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="3dp"
+    app:cardBackgroundColor="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- COLLAPSED HEADER VIEW -->
+        <RelativeLayout
+            android:id="@+id/layoutHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/txtMonthTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Month Year"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#0A4D8C"/>
+
+            <TextView
+                android:id="@+id/txtPeriodDates"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/txtMonthTitle"
+                android:text="Start Date - End Date"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/txtToggleAction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:text="▼ View Summary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#0A4D8C"/>
+        </RelativeLayout>
+
+        <!-- EXPANDED DETAIL VIEW -->
+        <LinearLayout
+            android:id="@+id/layoutExpanded"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:layout_marginTop="16dp">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#EEEEEE"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Opening Amount" android:textSize="12sp" android:textStyle="bold" android:textColor="#777777"/>
+            <TextView android:id="@+id/txtOpAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="18sp" android:textStyle="bold" android:textColor="#333333" android:layout_marginBottom="12dp"/>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F5F5F5" android:layout_marginBottom="12dp"/>
+
+            <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2" android:useDefaultMargins="true">
+                <TextView android:text="Income" android:layout_columnWeight="1" android:textColor="#555555"/>
+                <TextView android:id="@+id/txtSumIncome" android:text="₹0" android:gravity="end" android:layout_columnWeight="1" android:textStyle="bold" android:textColor="#2E7D32"/>
+
+                <TextView android:text="Expense" android:layout_columnWeight="1" android:textColor="#555555"/>
+                <TextView android:id="@+id/txtSumExpense" android:text="₹0" android:gravity="end" android:layout_columnWeight="1" android:textStyle="bold" android:textColor="#C62828"/>
+
+                <TextView android:text="Reward" android:layout_columnWeight="1" android:textColor="#555555"/>
+                <TextView android:id="@+id/txtSumReward" android:text="₹0" android:gravity="end" android:layout_columnWeight="1" android:textStyle="bold" android:textColor="#FF8F00"/>
+
+                <TextView android:text="Savings" android:layout_columnWeight="1" android:textColor="#555555"/>
+                <TextView android:id="@+id/txtSumSavings" android:text="₹0" android:gravity="end" android:layout_columnWeight="1" android:textStyle="bold" android:textColor="#0277BD"/>
+            </GridLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F5F5F5" android:layout_marginVertical="12dp"/>
+
+            <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2" android:useDefaultMargins="true">
+                <TextView android:text="Self" android:layout_columnWeight="1" android:textSize="13sp" android:textColor="#666666"/>
+                <TextView android:id="@+id/txtSumSelf" android:text="₹0" android:gravity="end" android:layout_columnWeight="1" android:textSize="13sp"/>
+
+                <TextView android:text="Family" android:layout_columnWeight="1" android:textSize="13sp" android:textColor="#666666"/>
+                <TextView android:id="@+id/txtSumFamily" android:text="₹0" android:gravity="end" android:layout_columnWeight="1" android:textSize="13sp"/>
+
+                <TextView android:text="Lab" android:layout_columnWeight="1" android:textSize="13sp" android:textColor="#666666"/>
+                <TextView android:id="@+id/txtSumLab" android:text="₹0" android:gravity="end" android:layout_columnWeight="1" android:textSize="13sp"/>
+
+                <TextView android:text="Lab Return" android:layout_columnWeight="1" android:textSize="13sp" android:textColor="#666666"/>
+                <TextView android:id="@+id/txtSumLabReturn" android:text="₹0" android:gravity="end" android:layout_columnWeight="1" android:textSize="13sp" android:textStyle="bold" android:textColor="#2E7D32"/>
+
+                <TextView android:text="Other" android:layout_columnWeight="1" android:textSize="13sp" android:textColor="#666666"/>
+                <TextView android:id="@+id/txtSumOther" android:text="₹0" android:gravity="end" android:layout_columnWeight="1" android:textSize="13sp"/>
+
+                <TextView android:text="Emergency" android:layout_columnWeight="1" android:textSize="13sp" android:textColor="#666666"/>
+                <TextView android:id="@+id/txtSumEmergency" android:text="₹0" android:gravity="end" android:layout_columnWeight="1" android:textSize="13sp"/>
+            </GridLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F5F5F5" android:layout_marginVertical="12dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Closing Balance" android:textSize="12sp" android:textStyle="bold" android:textColor="#777777"/>
+            <TextView android:id="@+id/txtClosingBal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="20sp" android:textStyle="bold" android:textColor="#0A4D8C"/>
+
+            <TextView
+                android:id="@+id/txtFooterTS"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Created On: --"
+                android:textSize="11sp"
+                android:textColor="#999999"
+                android:gravity="center_horizontal"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

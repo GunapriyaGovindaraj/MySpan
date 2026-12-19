@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:id="@+id/txtResetTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="New Month Started!"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#0A4D8C"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/txtResetMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="The previous month has ended. What would you like to do with your remaining balance?"
+        android:textSize="16sp"
+        android:layout_marginBottom="24dp"
+        android:textColor="#374151"/>
+
+    <RadioGroup
+        android:id="@+id/rgResetOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp">
+
+        <RadioButton
+            android:id="@+id/rbCarryForward"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Carry Forward to Next Month"
+            android:checked="true"
+            android:padding="8dp"/>
+
+        <RadioButton
+            android:id="@+id/rbMoveToSavings"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Move to Savings (Lowest % Task)"
+            android:padding="8dp"/>
+
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnConfirmReset"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="CONFIRM"
+        android:backgroundTint="#CDA66B"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"/>
+
+</LinearLayout>

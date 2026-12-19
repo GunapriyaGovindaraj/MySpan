@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F2F5F8">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="100dp">
+
+            <!-- NAVBAR -->
+            <LinearLayout
+                android:id="@+id/navbar"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="#0A4D8C"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <ImageView
+                    android:layout_width="45dp"
+                    android:layout_height="40dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ms"
+                    android:contentDescription="Logo" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:id="@+id/imgMenu"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_menu_dots"
+                    app:tint="#FFFFFF"
+                    android:contentDescription="Menu" />
+
+            </LinearLayout>
+
+            <!-- Profile Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="16dp">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/profileImageDashboard"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:src="@drawable/ic_person"
+                    app:civ_border_width="2dp"
+                    app:civ_border_color="#0A4D8C"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txtDashGreeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Good Evening,"
+                        android:textSize="12sp"
+                        android:textColor="#757575" />
+
+                    <TextView
+                        android:id="@+id/txtUserName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="User"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#0A4D8C" />
+
+                    <TextView
+                        android:id="@+id/txtDashQuote"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="&quot;Saving for a better tomorrow&quot;"
+                        android:textSize="10sp"
+                        android:textColor="#9E9E9E"
+                        android:textStyle="italic"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:id="@+id/layoutNotification"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/imgNotification"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/ic_notification"
+                        app:tint="#000000"
+                        android:contentDescription="Notifications" />
+
+                    <TextView
+                        android:id="@+id/txtBadgeCount"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_alignTop="@id/imgNotification"
+                        android:layout_alignEnd="@id/imgNotification"
+                        android:layout_marginTop="-4dp"
+                        android:layout_marginEnd="-4dp"
+                        android:background="@drawable/circle_gold_bg"
+                        android:backgroundTint="#FF0000"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"/>
+
+                </RelativeLayout>
+
+            </LinearLayout>
+
+            <!-- TOP SUMMARY ROW: Opening, Income, Expense, No SMS -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:paddingHorizontal="8dp">
+
+                <!-- Opening Amount -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="90dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Opening" android:textColor="#666666" android:textSize="12sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/txtOpeningAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="14sp" android:textStyle="bold" android:textColor="#000000" android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Income -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="90dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Income" android:textColor="#666666" android:textSize="12sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/txtIncome" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="14sp" android:textStyle="bold" android:textColor="#2E7D32" android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Expense -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardExpense"
+                    android:layout_width="0dp"
+                    android:layout_height="90dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Expense" android:textColor="#666666" android:textSize="12sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/txtExpense" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="14sp" android:textStyle="bold" android:textColor="#C62828" android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- No SMS -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="90dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="8dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No SMS" android:textColor="#666666" android:textStyle="bold" android:textSize="12sp" />
+                        <Button
+                            android:id="@+id/btnNoSms"
+                            style="?android:attr/borderlessButtonStyle"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_marginTop="4dp"
+                            android:background="@drawable/circle_gold_bg"
+                            android:backgroundTint="#5D4FA1"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:padding="0dp"
+                            android:text="+"
+                            android:textColor="#FFFFFF"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </GridLayout>
+
+            <!-- MIDDLE SECTION: Balance & Sidebar (Reward/Savings) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false">
+
+                <!-- Total Balance Main Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="220dp"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1.1"
+                    app:cardBackgroundColor="#B58E58"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total Balance" android:textColor="#FFFFFF" android:textSize="17sp" />
+                        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+                        <TextView android:id="@+id/txtBalance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textColor="#FFFFFF" android:textSize="30sp" android:textStyle="bold" />
+                        <Button android:id="@+id/btnmove" android:layout_width="match_parent" android:layout_height="44dp" android:text="Move" android:layout_marginTop="12dp" android:backgroundTint="#5D4FA1" android:textColor="#FFFFFF" android:textAllCaps="false" app:cornerRadius="22dp" android:textSize="14sp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Sidebar Cards -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="220dp"
+                    android:layout_weight="0.9"
+                    android:orientation="vertical">
+
+                    <!-- Reward Card -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:layout_margin="4dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="0dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="16dp"
+                            android:orientation="vertical"
+                            android:gravity="center_vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Reward" android:textStyle="bold" android:textColor="#333333" android:textSize="16sp" />
+                            <TextView android:id="@+id/txtReward" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="15sp" android:textStyle="bold" android:textColor="#333333" android:layout_marginTop="4dp"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Savings Card -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:layout_margin="4dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="0dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="16dp"
+                            android:orientation="vertical"
+                            android:gravity="center_vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Savings" android:textStyle="bold" android:textColor="#333333" android:textSize="16sp" />
+                            <TextView android:id="@+id/txtSavings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="15sp" android:textStyle="bold" android:textColor="#333333" android:layout_marginTop="4dp"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Money Buckets"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_margin="16dp"
+                android:textColor="#444444"/>
+
+            <!-- BUCKETS GRID -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:paddingHorizontal="8dp">
+
+                <!-- Self -->
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="180dp" android:layout_columnWeight="1" android:layout_margin="8dp" app:cardCornerRadius="24dp" app:cardElevation="0dp">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_self" android:layout_alignParentEnd="true" app:tint="#000000" android:id="@+id/icon_self"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Self" android:textStyle="bold" android:textSize="19sp" android:textColor="#333333" android:layout_below="@id/icon_self" android:layout_alignParentStart="true" android:id="@+id/lbl_self"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Personal expenses" android:textSize="12sp" android:textColor="#777777" android:layout_below="@id/lbl_self"/>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_alignParentBottom="true">
+                            <TextView android:id="@+id/txtSelfAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="16sp" android:textStyle="bold" android:textColor="#000000" />
+                            <TextView android:id="@+id/txtSelfPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:textSize="12sp" android:textColor="#777777"/>
+                        </LinearLayout>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Family -->
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="180dp" android:layout_columnWeight="1" android:layout_margin="8dp" app:cardCornerRadius="24dp" app:cardElevation="0dp">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_family" android:layout_alignParentEnd="true" app:tint="#000000" android:id="@+id/icon_family"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Family" android:textStyle="bold" android:textSize="19sp" android:textColor="#333333" android:layout_below="@id/icon_family" android:layout_alignParentStart="true" android:id="@+id/lbl_family"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Household expenses" android:textSize="12sp" android:textColor="#777777" android:layout_below="@id/lbl_family"/>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_alignParentBottom="true">
+                            <TextView android:id="@+id/txtFamilyAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="16sp" android:textStyle="bold" android:textColor="#000000" />
+                            <TextView android:id="@+id/txtFamilyPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:textSize="12sp" android:textColor="#777777"/>
+                        </LinearLayout>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Lab -->
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="180dp" android:layout_columnWeight="1" android:layout_margin="8dp" app:cardCornerRadius="24dp" app:cardElevation="0dp">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_lab" android:layout_alignParentEnd="true" app:tint="#000000" android:id="@+id/icon_lab"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lab" android:textStyle="bold" android:textSize="19sp" android:textColor="#333333" android:layout_below="@id/icon_lab" android:layout_alignParentStart="true" android:id="@+id/lbl_lab"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Investments/growth" android:textSize="12sp" android:textColor="#777777" android:layout_below="@id/lbl_lab"/>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_alignParentBottom="true">
+                            <TextView android:id="@+id/txtLabAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="16sp" android:textStyle="bold" android:textColor="#000000" />
+                            <TextView android:id="@+id/txtLabPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:textSize="12sp" android:textColor="#777777"/>
+                        </LinearLayout>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Lab Return -->
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="180dp" android:layout_columnWeight="1" android:layout_margin="8dp" app:cardCornerRadius="24dp" app:cardElevation="0dp">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_lab" android:layout_alignParentEnd="true" app:tint="#2E7D32" android:id="@+id/icon_lab_return"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lab Return" android:textStyle="bold" android:textSize="19sp" android:textColor="#333333" android:layout_below="@id/icon_lab_return" android:layout_alignParentStart="true" android:id="@+id/lbl_lab_return"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Investment returns" android:textSize="12sp" android:textColor="#777777" android:layout_below="@id/lbl_lab_return"/>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_alignParentBottom="true">
+                            <TextView android:id="@+id/txtLabReturnAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="16sp" android:textStyle="bold" android:textColor="#2E7D32" />
+                            <TextView android:id="@+id/txtLabReturnPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total returns" android:textSize="12sp" android:textColor="#777777"/>
+                        </LinearLayout>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Others -->
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="180dp" android:layout_columnWeight="1" android:layout_margin="8dp" app:cardCornerRadius="24dp" app:cardElevation="0dp">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_others" android:layout_alignParentEnd="true" app:tint="#000000" android:id="@+id/icon_others"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Others" android:textStyle="bold" android:textSize="19sp" android:textColor="#333333" android:layout_below="@id/icon_others" android:layout_alignParentStart="true" android:id="@+id/lbl_others"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Friends/gifts" android:textSize="12sp" android:textColor="#777777" android:layout_below="@id/lbl_others"/>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_alignParentBottom="true">
+                            <TextView android:id="@+id/txtOthersAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="16sp" android:textStyle="bold" android:textColor="#000000" />
+                            <TextView android:id="@+id/txtOthersPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:textSize="12sp" android:textColor="#777777"/>
+                        </LinearLayout>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Custody -->
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="180dp" android:layout_columnWeight="1" android:layout_margin="8dp" app:cardCornerRadius="24dp" app:cardElevation="0dp">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_custody" android:layout_alignParentEnd="true" app:tint="#000000" android:id="@+id/icon_custody"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Custody" android:textStyle="bold" android:textSize="19sp" android:textColor="#333333" android:layout_below="@id/icon_custody" android:layout_alignParentStart="true" android:id="@+id/lbl_custody"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Temporary holding" android:textSize="12sp" android:textColor="#777777" android:layout_below="@id/lbl_custody"/>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_alignParentBottom="true">
+                            <TextView android:id="@+id/txtCustodyAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="16sp" android:textStyle="bold" android:textColor="#000000" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Emergency -->
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="180dp" android:layout_columnWeight="1" android:layout_margin="8dp" app:cardCornerRadius="24dp" app:cardElevation="0dp">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_emergency" android:layout_alignParentEnd="true" app:tint="#000000" android:id="@+id/icon_emergency"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Emergency" android:textStyle="bold" android:textSize="19sp" android:textColor="#333333" android:layout_below="@id/icon_emergency" android:layout_alignParentStart="true" android:id="@+id/lbl_emergency"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Emergency fund" android:textSize="12sp" android:textColor="#777777" android:layout_below="@id/lbl_emergency"/>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_alignParentBottom="true">
+                            <TextView android:id="@+id/txtEmergencyAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="16sp" android:textStyle="bold" android:textColor="#000000" />
+                            <TextView android:id="@+id/txtEmergencyPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:textSize="12sp" android:textColor="#777777"/>
+                        </LinearLayout>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+            </GridLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- FLOATING RESET BUTTON -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabReset"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="24dp"
+        android:src="@drawable/ic_reset"
+        app:backgroundTint="#0A4D8C"
+        app:tint="#FFFFFF"
+        android:contentDescription="Reset Period" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

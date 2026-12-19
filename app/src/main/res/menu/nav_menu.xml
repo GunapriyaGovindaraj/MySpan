@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menuDashboard"
+        android:title="Dashboard" />
+    <item
+        android:id="@+id/menuTasks"
+        android:title="Tasks" />
+    <item
+        android:id="@+id/menuTransactions"
+        android:title="Transactions" />
+    <item
+        android:id="@+id/menuProfile"
+        android:title="Profile" />
+    <item
+        android:id="@+id/menuLogout"
+        android:title="Logout" />
+</menu>

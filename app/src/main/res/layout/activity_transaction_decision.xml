@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#F5F7FA">
+
+    <TextView
+        android:id="@+id/txtDecisionTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Transaction Alert"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#0A4D8C"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"/>
+
+    <TextView
+        android:id="@+id/txtDecisionAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="₹0"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:textColor="#333333"
+        android:layout_gravity="center"
+        android:layout_marginTop="10dp"/>
+
+    <TextView
+        android:id="@+id/txtDecisionMsg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choose where this money goes:"
+        android:textSize="16sp"
+        android:layout_gravity="center"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="24dp"/>
+
+    <!-- DEBIT OPTIONS -->
+    <GridLayout
+        android:id="@+id/gridDebitOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="2"
+        android:visibility="gone">
+
+        <Button android:id="@+id/btnSelf" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="Self" />
+        <Button android:id="@+id/btnFamily" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="Family" />
+        <Button android:id="@+id/btnLab" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="Lab" />
+        <Button android:id="@+id/btnOther" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="Other" />
+        <Button android:id="@+id/btnEmergency" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="Emergency" />
+        <Button android:id="@+id/btnCustodyDebit" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="Custody" />
+    </GridLayout>
+
+    <!-- CREDIT OPTIONS -->
+    <GridLayout
+        android:id="@+id/gridCreditOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="2"
+        android:visibility="gone">
+
+        <Button android:id="@+id/btnIncome" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="Income" />
+        <Button android:id="@+id/btnReward" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="Reward" />
+        <Button android:id="@+id/btnInvestment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="Lab" />
+        <Button android:id="@+id/btnCustodyCredit" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="Custody" />
+    </GridLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutTaskCompletion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+        
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#DDDDDD" android:layout_marginTop="20dp" android:layout_marginBottom="20dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Task Completion" android:textSize="18sp" android:textStyle="bold" android:textColor="#0A4D8C"/>
+        <Spinner android:id="@+id/spinnerTasks" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:background="@android:drawable/btn_dropdown" android:spinnerMode="dropdown"/>
+        <Button android:id="@+id/btnCompleteTask" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Satisfy Selected Task" android:backgroundTint="#2E7D32" android:textColor="#FFFFFF"/>
+    </LinearLayout>
+
+</LinearLayout>

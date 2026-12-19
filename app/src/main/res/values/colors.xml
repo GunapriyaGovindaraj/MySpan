@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="primaryBlue">#0A4D8C</color>
+    <color name="darkBlue">#083D6D</color>
+
+    <color name="goldButton">#C69C5D</color>
+    <color name="goldDark">#B58A4A</color>
+
+    <color name="white">#FFFFFF</color>
+
+    <color name="lightGray">#F5F5F5</color>
+
+    <color name="textBlack">#222222</color>
+
+    <color name="hintColor">#9E9E9E</color>
+
+
+        <color name="navBlue">#0A2A4A</color>
+        <color name="navBlue2">#123D6B</color>
+
+        <color name="gold">#C4935A</color>
+
+
+        <color name="cardBorder">#D8DEE6</color>
+
+        <color name="textPrimary">#111827</color>
+        <color name="textSecondary">#6B7280</color>
+
+        <color name="screenBg">#F6F7FB</color>
+
+
+
+
+
+</resources>
